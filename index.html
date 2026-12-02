@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -364,7 +365,7 @@
             <label class="form-label" for="reg-stage">المرحلة *</label>
             <select class="form-select" id="reg-stage" required>
               <option value="">اختر المرحلة</option>
-              <option>أولى وثانية ابتدائي</option>
+              <option>أولى وتانية ابتدائي</option>
               <option>تالتة ورابعة ابتدائي</option>
               <option>خامسة وسادسة ابتدائي</option>
               <option>إعدادي</option>
@@ -423,6 +424,7 @@
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
     const COUNTER_DOC = 'system/members_counter';
+    let cachedMembers = null;
 
     const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -456,15 +458,18 @@
     async function findMembers(queryText) {
       const q = queryText.trim().toLowerCase();
       if (!q) return [];
-      const snap = await db.collection('members_public').get();
-      const results = [];
-      snap.forEach(d => {
-        const data = d.data();
-        const nameMatch = String(data.name || '').toLowerCase().includes(q);
-        const codeMatch = /^\d+$/.test(q) && String(data.code || '') === q;
-        if (nameMatch || codeMatch) results.push({ id: d.id, ...data });
-      });
-      return results.slice(0, 20);
+      if (/^\d+$/.test(q)) {
+        const snap = await db.collection('members_public').where('code', '==', q).limit(10).get();
+        if (!snap.empty) return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      }
+      if (!cachedMembers) {
+        const snap = await db.collection('members_public').get();
+        cachedMembers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      }
+      return cachedMembers.filter(data =>
+        String(data.name || '').toLowerCase().includes(q) ||
+        (/^\d+$/.test(q) && String(data.code || '') === q)
+      ).slice(0, 20);
     }
 
     async function searchMember() {
@@ -484,14 +489,9 @@
           return;
         }
         const range = currentMonthRange();
-        const recsSnap = await db.collection('attendance_records')
-          .where('date', '>=', range.startDate)
-          .where('date', '<=', range.endDate)
-          .get();
-        const recs = recsSnap.docs.map(d => d.data());
-
-        box.innerHTML = matches.map(m => {
-          const mine = recs.filter(r => r.memberId === m.id);
+        const cards = await Promise.all(matches.map(async m => {
+          const recsSnap = await db.collection('attendance_records').where('memberId', '==', m.id).get();
+          const mine = recsSnap.docs.map(d => d.data()).filter(r => r.date >= range.startDate && r.date <= range.endDate);
           const presentCount = mine.filter(r => r.status === 'present').length;
           const absentCount = mine.filter(r => r.status === 'absent').length;
           return `
@@ -515,7 +515,8 @@
               </div>
             </div>
           `;
-        }).join('');
+        }));
+        box.innerHTML = cards.join('');
       } catch (e) {
         console.error(e);
         box.innerHTML = '<div class="notice err">حدث خطأ أثناء جلب البيانات.</div>';
@@ -537,8 +538,8 @@
       const guardian = document.getElementById('reg-guardian').value.trim();
       const address = document.getElementById('reg-address').value.trim();
 
-      if (name.split(' ').length < 3 || !stage || !dob || !phone || !guardian || !address) {
-        box.innerHTML = '<div class="notice err">أكمل الاسم الثلاثي وجميع البيانات المطلوبة.</div>';
+      if (name.split(' ').length < 3 || !stage || dob.length < 8 || phone.length < 5 || guardian.length < 5 || address.length < 2) {
+        box.innerHTML = '<div class="notice err">أكمل الاسم الثلاثي وجميع البيانات المطلوبة بشكل صحيح.</div>';
         return;
       }
 
@@ -546,22 +547,15 @@
       box.innerHTML = '<p style="text-align:center;padding:14px;color:var(--text-muted)">جاري حفظ البيانات وتوليد الكود...</p>';
 
       try {
-        const allSnap = await db.collection('members_public').get();
-        let highestExisting = 0;
-        allSnap.forEach(d => {
-          const c = parseInt(d.data().code, 10) || 0;
-          if (c > highestExisting) highestExisting = c;
-        });
-
         const memberId = db.collection('members_public').doc().id;
         const assignedCode = await db.runTransaction(async tx => {
           const counterRef = db.doc(COUNTER_DOC);
           const counterSnap = await tx.get(counterRef);
           const counterVal = counterSnap.exists ? (parseInt(counterSnap.data().lastCode, 10) || 0) : 0;
-          const nextNum = Math.max(highestExisting, counterVal) + 1;
+          const nextNum = counterVal + 1;
           const codeStr = String(nextNum);
 
-          tx.set(counterRef, { lastCode: nextNum }, { merge: true });
+          tx.set(counterRef, { lastCode: nextNum });
           tx.set(db.collection('codes').doc(codeStr), {
             memberId,
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -584,6 +578,7 @@
           return codeStr;
         });
 
+        cachedMembers = null;
         document.getElementById('register-form').reset();
         box.innerHTML = `
           <div class="result-card" style="border-color: var(--success);">
@@ -608,3 +603,4 @@
   </script>
 </body>
 </html>
+```
