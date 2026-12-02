@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <title>بوابة تسجيل مخدومي كنيسة العذراء والأنبا برام</title>
+  <title>كنيسة العذراء والأنبا أبرام</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -20,6 +20,7 @@
       --text-muted: #94a3b8;
       --danger: #ef4444;
       --success: #10b981;
+      --warning: #f59e0b;
     }
 
     * {
@@ -38,10 +39,11 @@
 
     .header-bar {
       background-color: var(--card-bg);
-      padding: 14px 16px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       border-bottom: 1px solid var(--card-border);
       position: sticky;
       top: 0;
@@ -49,11 +51,26 @@
     }
 
     .header-title {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 800;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cloud-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 3px 9px;
+      border-radius: 16px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .cover-banner {
@@ -67,21 +84,57 @@
     }
 
     .cover-banner h1 {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 800;
       margin-bottom: 4px;
     }
 
     .cover-banner p {
       color: var(--accent-blue);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
     }
 
     .container {
       padding: 0 16px;
-      max-width: 680px;
+      max-width: 640px;
       margin: 0 auto;
+    }
+
+    .tab-buttons {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 11px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 0.88rem;
+    }
+
+    .tab-btn.active {
+      background-color: var(--primary-blue);
+      color: #fff;
+      border-color: var(--primary-blue);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
     }
 
     .section-block {
@@ -128,17 +181,6 @@
       border-color: var(--accent-blue);
     }
 
-    .row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .row > .form-control {
-      flex: 1;
-      min-width: 0;
-    }
-
     .btn {
       width: 100%;
       padding: 11px 15px;
@@ -173,31 +215,51 @@
       color: #fff;
     }
 
-    .row .btn {
-      width: auto;
-      min-width: 105px;
-    }
-
     .result-card {
       background-color: var(--bg-dark);
       border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 13px;
-      margin-top: 10px;
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 14px;
     }
 
     .code-box {
       background: linear-gradient(135deg, #0284c7, #2563eb);
-      padding: 10px;
+      padding: 11px;
       border-radius: 8px;
       text-align: center;
-      margin-top: 10px;
+      margin: 10px 0;
     }
 
     .code-box .code-val {
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       font-weight: 800;
       letter-spacing: 1.5px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .stat-mini-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 11px;
+      text-align: center;
+    }
+
+    .stat-mini-card .val {
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .stat-mini-card .lbl {
+      font-size: 0.78rem;
+      color: var(--text-muted);
     }
 
     .notice {
@@ -218,10 +280,6 @@
       background-color: rgba(239, 68, 68, 0.18);
       border: 1px solid rgba(239, 68, 68, 0.5);
       color: #fecaca;
-    }
-
-    .hidden {
-      display: none !important;
     }
 
     .link-item {
@@ -248,119 +306,113 @@
       font-size: 0.84rem;
       line-height: 1.7;
     }
-
-    .site-footer a {
-      color: var(--accent-blue);
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    @media (max-width: 540px) {
-      .row {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .row .btn {
-        width: 100%;
-      }
-    }
   </style>
 </head>
 <body>
   <header class="header-bar">
     <div class="header-title">
       <i class="fa-solid fa-church" style="color: var(--accent-blue);"></i>
-      <span>خدمات كنيسة العذراء والأنبا برام</span>
+      <span>كنيسة العذراء والأنبا أبرام</span>
     </div>
-    <span id="cloud-status" style="font-size: 0.8rem; color: var(--accent-blue); font-weight: 700;">جارٍ الاتصال بالسحابة...</span>
+    <span id="cloud-status" class="cloud-pill">متصل</span>
   </header>
 
   <div class="container">
     <div class="cover-banner">
-      <h1>بوابة تسجيل مخدومي كنيسة العذراء والأنبا برام</h1>
-      <p>ابحث عن الكود أو سجل بيانات مخدوم جديد</p>
+      <h1>أهلاً بكم في كنيسة السيدة العذراء والأنبا أبرام</h1>
+      <p>سجل بياناتك واستعلم عن كودك والحضور والغياب</p>
     </div>
 
-    <div class="section-block">
-      <div class="section-title">
-        <i class="fa-solid fa-magnifying-glass" style="color: var(--accent-blue);"></i>
-        البحث عن مخدوم
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="search">الاسم أو الكود</label>
-        <div class="row">
-          <input id="search" class="form-control" placeholder="اكتب الاسم أو الكود (8 أرقام)" />
-          <button type="button" id="searchBtn" class="btn btn-primary">
-            <i class="fa-solid fa-search"></i> بحث
-          </button>
-        </div>
-      </div>
-      <div id="results" style="font-size: 0.86rem; color: var(--text-muted);">يمكن البحث بالاسم أو بالكود.</div>
-    </div>
-
-    <div class="section-block">
-      <div class="section-title">
-        <i class="fa-solid fa-user-plus" style="color: var(--success);"></i>
-        تسجيل مخدوم جديد
-      </div>
-      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">
-        املأ البيانات بدقة. أرقام الهواتف والعنوان وتاريخ الميلاد محفوظة ولا تظهر في نتائج البحث العامة.
-      </p>
-      <div class="form-group">
-        <label class="form-label" for="name">الاسم الثلاثي أو الرباعي *</label>
-        <input id="name" class="form-control" autocomplete="name" maxlength="100" placeholder="اكتب الاسم الثلاثي أو الرباعي" />
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="dob">تاريخ الميلاد *</label>
-        <input id="dob" type="date" class="form-control" />
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="stage">المرحلة *</label>
-        <select id="stage" class="form-select">
-          <option value="">اختر المرحلة</option>
-          <option>أولى وثانية ابتدائي</option>
-          <option>تالتة ورابعة ابتدائي</option>
-          <option>خامسة وسادسة ابتدائي</option>
-          <option>إعدادي</option>
-          <option>ثانوي</option>
-          <option>جامعة وخريجين</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="phone">رقم هاتف المخدوم *</label>
-        <input id="phone" type="tel" inputmode="tel" maxlength="20" class="form-control" placeholder="01xxxxxxxxx" />
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="guardian">رقم هاتف ولي الأمر *</label>
-        <input id="guardian" type="tel" inputmode="tel" maxlength="20" class="form-control" placeholder="01xxxxxxxxx" />
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="address">العنوان *</label>
-        <input id="address" maxlength="180" class="form-control" placeholder="اكتب عنوان السكن" />
-      </div>
-      <button type="button" id="register" class="btn btn-success">
-        <i class="fa-solid fa-check-circle"></i> إرسال التسجيل
+    <div class="tab-buttons">
+      <button type="button" class="tab-btn active" onclick="switchTab('query', this)">
+        <i class="fa-solid fa-magnifying-glass"></i> استعلام عن كودك
       </button>
-      <div id="msg" class="notice hidden"></div>
+      <button type="button" class="tab-btn" onclick="switchTab('register', this)">
+        <i class="fa-solid fa-user-plus"></i> تسجيل عضو جديد
+      </button>
+    </div>
+
+    <div id="tab-query" class="tab-content active">
+      <div class="section-block">
+        <div class="section-title">
+          <i class="fa-solid fa-id-card" style="color: var(--accent-blue);"></i>
+          استعلام عن الكود ومتابعة الحضور
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="search-input">اكتب اسمك بالكامل أو الكود الرقمي</label>
+          <input type="text" id="search-input" class="form-control" placeholder="أدخل الاسم أو الكود..." />
+        </div>
+        <button type="button" class="btn btn-primary" id="search-btn" onclick="searchMember()">
+          <i class="fa-solid fa-search"></i> بحث
+        </button>
+        <div id="search-results"></div>
+      </div>
+    </div>
+
+    <div id="tab-register" class="tab-content">
+      <div class="section-block">
+        <div class="section-title">
+          <i class="fa-solid fa-pen-to-square" style="color: var(--success);"></i>
+          استمارة تسجيل في الكنيسة
+        </div>
+        <form id="register-form" onsubmit="handleRegistration(event)">
+          <div class="form-group">
+            <label class="form-label" for="reg-name">الاسم الثلاثي أو الرباعي *</label>
+            <input type="text" id="reg-name" class="form-control" required maxlength="100" placeholder="اكتب اسمك الثلاثي أو الرباعي" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-stage">المرحلة *</label>
+            <select class="form-select" id="reg-stage" required>
+              <option value="">اختر المرحلة</option>
+              <option>أولى وثانية ابتدائي</option>
+              <option>تالتة ورابعة ابتدائي</option>
+              <option>خامسة وسادسة ابتدائي</option>
+              <option>إعدادي</option>
+              <option>ثانوي</option>
+              <option>جامعة وخريجين</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-dob">تاريخ الميلاد *</label>
+            <input type="date" id="reg-dob" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-phone">رقم الهاتف *</label>
+            <input type="tel" id="reg-phone" class="form-control" required inputmode="tel" maxlength="20" placeholder="01xxxxxxxxx" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-guardian">رقم هاتف ولي الأمر *</label>
+            <input type="tel" id="reg-guardian" class="form-control" required inputmode="tel" maxlength="20" placeholder="01xxxxxxxxx" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-address">العنوان *</label>
+            <input type="text" id="reg-address" class="form-control" required maxlength="180" placeholder="اكتب عنوان السكن" />
+          </div>
+          <button type="submit" class="btn btn-primary" id="register-btn" style="background-color: var(--success);">
+            <i class="fa-solid fa-check-circle"></i> تأكيد التسجيل
+          </button>
+        </form>
+        <div id="register-success"></div>
+      </div>
     </div>
 
     <div class="section-block">
       <div class="section-title">
         <i class="fa-solid fa-share-nodes" style="color: var(--accent-blue);"></i>
-        روابط التواصل
+        منصاتنا
       </div>
       <div class="link-item">
-        <div><i class="fa-brands fa-facebook" style="color: #1877f2; font-size: 1.2rem;"></i> <strong>صفحة الكنيسة</strong></div>
+        <div><i class="fa-brands fa-facebook" style="color: #1877f2; font-size: 1.25rem;"></i> <strong>فيسبوك</strong></div>
         <a href="https://www.facebook.com/share/1Fgm7x1zB3/" target="_blank" rel="noopener">انقر هنا</a>
       </div>
       <div class="link-item">
-        <div><i class="fa-brands fa-whatsapp" style="color: #25d366; font-size: 1.2rem;"></i> <strong>التواصل مع أبونا</strong></div>
+        <div><i class="fa-brands fa-whatsapp" style="color: #25d366; font-size: 1.25rem;"></i> <strong>رقم التواصل مع أبونا</strong></div>
         <a href="https://wa.me/201275606460" target="_blank" rel="noopener" style="color: var(--success); direction: ltr;">01275606460</a>
       </div>
     </div>
 
     <footer class="site-footer">
-      <div style="font-weight: 700; color: var(--text-main);">كنيسة العذراء والأنبا برام</div>
+      <div style="font-weight: 700; color: var(--text-main);">كنيسة العذراء والأنبا أبرام</div>
       <div>© جميع الحقوق محفوظة</div>
       <div style="color: var(--accent-blue); margin-top: 2px;">قام بإعداد هذا الموقع Mina.R.S</div>
     </footer>
@@ -369,96 +421,190 @@
   <script>
     const firebaseConfig={apiKey:"AIzaSyDktoLss6_3gBT3NWSM5CzfIkWOZBJ5XTY",authDomain:"church-service-system-6570f.firebaseapp.com",projectId:"church-service-system-6570f",storageBucket:"church-service-system-6570f.firebasestorage.app",messagingSenderId:"409923271188",appId:"1:409923271188:web:e9755273b26614fd260501",measurementId:"G-3HZKHMDBQH"};
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-    const db = firebase.firestore(), $ = id => document.getElementById(id);
+    const db = firebase.firestore();
+    const COUNTER_DOC = 'system/members_counter';
 
-    function esc(v) {
-      return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function switchTab(tab, el) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (el) el.classList.add('active');
+      document.querySelectorAll('.tab-content').forEach(x => x.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
     }
 
-    function message(t, k) {
-      $('msg').className = 'notice ' + k;
-      $('msg').textContent = t;
-      $('msg').classList.remove('hidden');
+    function setCloudStatus(ok) {
+      const el = document.getElementById('cloud-status');
+      el.textContent = ok ? 'متصل' : 'غير متصل';
+      el.style.color = ok ? 'var(--success)' : 'var(--danger)';
     }
 
-    db.collection('members_public').limit(1).get().then(() => {
-      $('cloud-status').textContent = 'متصل بالسحابة';
-      $('cloud-status').style.color = 'var(--success)';
-    }).catch(() => {
-      $('cloud-status').textContent = 'تعذر الاتصال بالسحابة';
-      $('cloud-status').style.color = 'var(--danger)';
-    });
+    db.collection('members_public').limit(1).get().then(() => setCloudStatus(true)).catch(() => setCloudStatus(false));
 
-    $('searchBtn').onclick = async () => {
-      const term = $('search').value.trim();
-      if (!term) return;
-      const out = $('results');
-      out.textContent = 'جارٍ البحث...';
-      try {
-        let s;
-        if (/^\d{8}$/.test(term)) {
-          s = await db.collection('members_public').where('code', '==', term).limit(10).get();
-        } else {
-          const q = term.toLocaleLowerCase('ar');
-          s = await db.collection('members_public').orderBy('searchName').startAt(q).endAt(q + '\uf8ff').limit(25).get();
-        }
-        out.innerHTML = s.docs.map(d => {
-          const x = d.data();
-          return `<div class="result-card">
-            <strong>${esc(x.name)}</strong>
-            <div style="font-size: 0.84rem; color: var(--text-muted); margin-top: 4px;">المرحلة: ${esc(x.stage)}</div>
-            <div class="code-box"><div style="font-size: 0.78rem; opacity: 0.9;">كود المخدوم</div><div class="code-val">#${esc(x.code)}</div></div>
-          </div>`;
-        }).join('') || 'لا توجد نتائج مطابقة';
-      } catch (e) {
-        out.textContent = 'تعذر البحث حاليًا. تحقق من الاتصال ثم حاول مرة أخرى.';
-        console.error(e);
+    function currentMonthRange() {
+      const now = new Date();
+      const start = new Date(now.getFullYear(), now.getMonth(), 1);
+      const end = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+      const fmt = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      return {
+        startDate: fmt(start),
+        endDate: fmt(end),
+        monthLabel: new Intl.DateTimeFormat('ar-EG', { month: 'long', year: 'numeric' }).format(now)
+      };
+    }
+
+    async function findMembers(queryText) {
+      const q = queryText.trim().toLowerCase();
+      if (!q) return [];
+      const snap = await db.collection('members_public').get();
+      const results = [];
+      snap.forEach(d => {
+        const data = d.data();
+        const nameMatch = String(data.name || '').toLowerCase().includes(q);
+        const codeMatch = /^\d+$/.test(q) && String(data.code || '') === q;
+        if (nameMatch || codeMatch) results.push({ id: d.id, ...data });
+      });
+      return results.slice(0, 20);
+    }
+
+    async function searchMember() {
+      const q = document.getElementById('search-input').value.trim();
+      const box = document.getElementById('search-results');
+      const btn = document.getElementById('search-btn');
+      if (!q) {
+        box.innerHTML = '<div class="notice err">يرجى إدخال اسم أو كود للبحث.</div>';
+        return;
       }
-    };
-
-    function randomCode() {
-      const a = new Uint32Array(1);
-      crypto.getRandomValues(a);
-      return String(10000000 + (a[0] % 90000000));
-    }
-
-    $('register').onclick = async () => {
-      const btn = $('register');
-      if (btn.disabled) return;
-      const name = $('name').value.trim().replace(/\s+/g, ' ');
-      const dob = $('dob').value, stage = $('stage').value;
-      const phone = $('phone').value.trim(), guardian = $('guardian').value.trim(), address = $('address').value.trim();
-      if (name.split(' ').length < 3 || !dob || !stage || !phone || !guardian || !address) return message('أكمل الاسم الثلاثي وجميع البيانات المطلوبة.', 'err');
-      if (new Date(dob + 'T00:00:00') > new Date()) return message('تاريخ الميلاد غير صحيح.', 'err');
-      if (!/^[0-9+()\-\s]{7,20}$/.test(phone) || !/^[0-9+()\-\s]{7,20}$/.test(guardian)) return message('راجع أرقام الهواتف.', 'err');
       btn.disabled = true;
-      btn.textContent = 'جارٍ إرسال التسجيل...';
+      box.innerHTML = '<p style="text-align:center;padding:14px;color:var(--text-muted)">جاري البحث...</p>';
       try {
-        const memberId = db.collection('members_public').doc().id;
-        let chosen = null;
-        for (let i = 0; i < 15; i++) {
-          const code = randomCode(), codeRef = db.collection('codes').doc(code), pubRef = db.collection('members_public').doc(memberId), privRef = db.collection('members_private').doc(memberId);
-          const success = await db.runTransaction(async tx => {
-            const c = await tx.get(codeRef);
-            if (c.exists) return false;
-            tx.set(codeRef, { memberId, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
-            tx.set(pubRef, { name, searchName: name.toLocaleLowerCase('ar'), code, stage, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
-            tx.set(privRef, { dob, birthMonth: dob.slice(5, 7), phone, guardianPhone: guardian, address, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
-            return true;
-          });
-          if (success) { chosen = code; break; }
+        const matches = await findMembers(q);
+        if (!matches.length) {
+          box.innerHTML = '<p style="text-align:center;padding:14px;color:var(--text-muted)">لم يتم العثور على الشخص المطلوب.</p>';
+          return;
         }
-        if (!chosen) throw new Error('تعذر حجز كود فريد، حاول مرة أخرى بعد قليل');
-        message('تم إرسال التسجيل بنجاح. كود المخدوم الخاص بك: ' + chosen + ' — احتفظ به لاستخدامه في البحث.', 'ok');
-        ['name', 'dob', 'stage', 'phone', 'guardian', 'address'].forEach(id => $(id).value = '');
+        const range = currentMonthRange();
+        const recsSnap = await db.collection('attendance_records')
+          .where('date', '>=', range.startDate)
+          .where('date', '<=', range.endDate)
+          .get();
+        const recs = recsSnap.docs.map(d => d.data());
+
+        box.innerHTML = matches.map(m => {
+          const mine = recs.filter(r => r.memberId === m.id);
+          const presentCount = mine.filter(r => r.status === 'present').length;
+          const absentCount = mine.filter(r => r.status === 'absent').length;
+          return `
+            <div class="result-card">
+              <h3 style="font-size:1.1rem">${esc(m.name)}</h3>
+              <p style="font-size:.85rem;color:var(--text-muted)">المرحلة: ${esc(m.stage)}</p>
+              <div class="code-box">
+                <div style="font-size:.8rem;opacity:.9">كود الكنيسة الخاص بك</div>
+                <div class="code-val">#${esc(m.code)}</div>
+              </div>
+              <p style="text-align:center;color:var(--accent-blue);font-size:.85rem;margin-top:8px">إحصائيات شهر ${esc(range.monthLabel)}</p>
+              <div class="stats-row">
+                <div class="stat-mini-card">
+                  <div class="val" style="color:var(--success)">${presentCount}</div>
+                  <div class="lbl">مرات الحضور هذا الشهر</div>
+                </div>
+                <div class="stat-mini-card">
+                  <div class="val" style="color:var(--warning)">${absentCount}</div>
+                  <div class="lbl">مرات الغياب هذا الشهر</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
       } catch (e) {
         console.error(e);
-        message(e.code === 'permission-denied' ? 'تعذر التسجيل بسبب صلاحيات قاعدة البيانات. تواصل مع مسؤول الموقع.' : 'لم يكتمل التسجيل بسبب مشكلة اتصال أو إعداد. حاول مرة أخرى لاحقًا.', 'err');
+        box.innerHTML = '<div class="notice err">حدث خطأ أثناء جلب البيانات.</div>';
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-check-circle"></i> إرسال التسجيل';
       }
-    };
+    }
+
+    async function handleRegistration(ev) {
+      ev.preventDefault();
+      const btn = document.getElementById('register-btn');
+      const box = document.getElementById('register-success');
+      if (btn.disabled) return;
+
+      const name = document.getElementById('reg-name').value.trim().replace(/\s+/g, ' ');
+      const stage = document.getElementById('reg-stage').value;
+      const dob = document.getElementById('reg-dob').value;
+      const phone = document.getElementById('reg-phone').value.trim();
+      const guardian = document.getElementById('reg-guardian').value.trim();
+      const address = document.getElementById('reg-address').value.trim();
+
+      if (name.split(' ').length < 3 || !stage || !dob || !phone || !guardian || !address) {
+        box.innerHTML = '<div class="notice err">أكمل الاسم الثلاثي وجميع البيانات المطلوبة.</div>';
+        return;
+      }
+
+      btn.disabled = true;
+      box.innerHTML = '<p style="text-align:center;padding:14px;color:var(--text-muted)">جاري حفظ البيانات وتوليد الكود...</p>';
+
+      try {
+        const allSnap = await db.collection('members_public').get();
+        let highestExisting = 0;
+        allSnap.forEach(d => {
+          const c = parseInt(d.data().code, 10) || 0;
+          if (c > highestExisting) highestExisting = c;
+        });
+
+        const memberId = db.collection('members_public').doc().id;
+        const assignedCode = await db.runTransaction(async tx => {
+          const counterRef = db.doc(COUNTER_DOC);
+          const counterSnap = await tx.get(counterRef);
+          const counterVal = counterSnap.exists ? (parseInt(counterSnap.data().lastCode, 10) || 0) : 0;
+          const nextNum = Math.max(highestExisting, counterVal) + 1;
+          const codeStr = String(nextNum);
+
+          tx.set(counterRef, { lastCode: nextNum }, { merge: true });
+          tx.set(db.collection('codes').doc(codeStr), {
+            memberId,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          tx.set(db.collection('members_public').doc(memberId), {
+            name,
+            searchName: name.toLocaleLowerCase('ar'),
+            code: codeStr,
+            stage,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          tx.set(db.collection('members_private').doc(memberId), {
+            dob,
+            birthMonth: dob.slice(5, 7),
+            phone,
+            guardianPhone: guardian,
+            address,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          return codeStr;
+        });
+
+        document.getElementById('register-form').reset();
+        box.innerHTML = `
+          <div class="result-card" style="border-color: var(--success);">
+            <div style="text-align:center;color:var(--success);font-weight:700;font-size:1.1rem;margin-bottom:8px">
+              <i class="fa-solid fa-circle-check"></i> تم التسجيل بنجاح!
+            </div>
+            <p style="text-align:center;font-size:.9rem">أهلاً بك <strong>${esc(name)}</strong> في كنيسة العذراء والأنبا أبرام.</p>
+            <div class="code-box">
+              <div style="font-size:.8rem;opacity:.9">كودك الجديد هو</div>
+              <div class="code-val">#${esc(assignedCode)}</div>
+            </div>
+            <p style="text-align:center;font-size:.8rem;color:var(--text-muted)">احتفظ بهذا الكود للاستعلام عن بياناتك وحضورك.</p>
+          </div>
+        `;
+      } catch (e) {
+        console.error(e);
+        box.innerHTML = '<div class="notice err">حدث خطأ أثناء التسجيل. حاول مرة أخرى.</div>';
+      } finally {
+        btn.disabled = false;
+      }
+    }
   </script>
 </body>
 </html>
